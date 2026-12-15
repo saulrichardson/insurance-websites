@@ -197,17 +197,15 @@ dynamically on Vercel.
 
 Production currently has `DATABASE_URL`, `ADMIN_USER`, `ADMIN_PASS`,
 `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `LEADS_TO_EMAIL`, `LEADS_FROM_EMAIL`, and
-`RESEND_API_KEY` configured. Lead email notification is live through Resend
-using the existing `Tracy Zhang Insurance <leads@tracyzhanginsurance.com>` sender.
-This internal notification sender is separate from the public Workspace mailbox
-and was not migrated in the website release.
+`RESEND_API_KEY` configured. The sender for internal lead notifications
+and producer setup is `Tracy's Insurance <hello@tracysinsurance.com>`. Keep
+the existing lead recipients and submitter reply addresses. Workspace receives
+mail for the agency. Resend sends transactional email with tracking disabled.
 
-The Resend sending domain `tracyzhanginsurance.com` is verified with DNS records
-in Cloudflare:
-
-- `resend._domainkey.tracyzhanginsurance.com` TXT for DKIM
-- `send.tracyzhanginsurance.com` MX to `feedback-smtp.us-east-1.amazonses.com`
-- `send.tracyzhanginsurance.com` TXT for SPF
+The verified Resend records in Cloudflare are `resend._domainkey` (TXT),
+`send` (MX and SPF TXT) and `rsend` (CNAME) under `tracysinsurance.com`.
+Preserve the Google Workspace root MX, SPF and DKIM records and the legacy
+domain redirects. See [the sender migration](../../../docs/records/2026-12-15-agency-sender.md).
 
 ## Search Icon
 

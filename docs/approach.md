@@ -309,7 +309,8 @@ Current production deployment notes:
 - The canonical Vercel project has production `DATABASE_URL`, `ADMIN_USER`,
   `ADMIN_PASS`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `LEADS_TO_EMAIL`,
   `LEADS_FROM_EMAIL`, and `RESEND_API_KEY` configured. Production lead storage
-  and internal email notification are live.
+  and internal email notification are live. Use the [agency sender](records/2026-12-15-agency-sender.md)
+  at `hello@tracysinsurance.com` for transactional mail.
 - The canonical insurance domain publishes the full product/content sitemap.
   Local insurance domains publish host-specific robots/sitemaps and self-
   canonical local homepages; deeper product/content URLs remain canonical under
